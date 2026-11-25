@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "/huhu_talk",
+      "permanent": false
+    }
+  ]
+}

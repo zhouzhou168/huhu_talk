@@ -1,6 +1,9 @@
 import type { NextConfig } from "next"
 
+import { basePath } from "./lib/base-path"
+
 const nextConfig: NextConfig = {
+  basePath,
   poweredByHeader: false,
   devIndicators: false,
   webpack: (config, { dev }) => {

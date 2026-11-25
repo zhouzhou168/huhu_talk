@@ -39,6 +39,9 @@ yarn-error.log*
 # voice samples and generated audio
 /data
 
+# vercel local link
+.vercel
+
 # vercel
 .vercel
 

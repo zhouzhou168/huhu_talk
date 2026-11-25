@@ -1,11 +1,18 @@
-const CACHE = "qingqingshuo-v1"
+const BASE = "/huhu_talk"
+const CACHE = "qingqingshuo-v2"
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches
       .open(CACHE)
       .then((cache) =>
-        cache.addAll(["/", "/voices", "/write", "/icon-192.png", "/icon-512.png"]),
+        cache.addAll([
+          `${BASE}/`,
+          `${BASE}/voices`,
+          `${BASE}/write`,
+          `${BASE}/icon-192.png`,
+          `${BASE}/icon-512.png`,
+        ]),
       )
       .then(() => self.skipWaiting()),
   )
@@ -27,9 +34,10 @@ self.addEventListener("fetch", (event) => {
   if (request.method !== "GET") return
   const url = new URL(request.url)
   if (url.origin !== self.location.origin) return
-  if (url.pathname.startsWith("/api/")) return
+  if (!url.pathname.startsWith(BASE)) return
+  if (url.pathname.startsWith(`${BASE}/api/`)) return
 
-  if (url.pathname.startsWith("/_next/static/") || url.pathname.startsWith("/icon")) {
+  if (url.pathname.startsWith(`${BASE}/_next/static/`) || url.pathname.includes("/icon")) {
     event.respondWith(cacheFirst(request))
     return
   }
@@ -56,6 +64,6 @@ async function networkFirst(request) {
   } catch {
     const cached = await caches.match(request)
     if (cached) return cached
-    return caches.match("/")
+    return caches.match(`${BASE}/`)
   }
 }

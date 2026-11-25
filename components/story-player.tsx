@@ -17,6 +17,7 @@ import {
 } from "@/components/ui/dialog"
 import { Progress } from "@/components/ui/progress"
 import { Switch } from "@/components/ui/switch"
+import { withBase } from "@/lib/base-path"
 import { getClip, getLatestClip, putClip } from "@/lib/client/audio-db"
 import { createSpeechPlayer, waitForChineseVoice, type SpeechPlayer } from "@/lib/client/speech"
 import { hashText } from "@/lib/hash"
@@ -277,7 +278,7 @@ export function StoryPlayer({ story }: { story: Story }) {
     }
 
     try {
-      const response = await fetch("/api/tts", {
+      const response = await fetch(withBase("/api/tts"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

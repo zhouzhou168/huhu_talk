@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next"
 import { ThemeProvider } from "next-themes"
 
+import { withBase } from "@/lib/base-path"
 import { AppShell } from "@/components/app-shell"
 import { BedtimeProvider } from "@/components/bedtime-provider"
 import { SwRegister } from "@/components/sw-register"
@@ -21,8 +22,8 @@ export const metadata: Metadata = {
   },
   formatDetection: { telephone: false },
   icons: {
-    icon: [{ url: "/icon-192.png", sizes: "192x192", type: "image/png" }],
-    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
+    icon: [{ url: withBase("/icon-192.png"), sizes: "192x192", type: "image/png" }],
+    apple: [{ url: withBase("/apple-touch-icon.png"), sizes: "180x180" }],
   },
 }
 

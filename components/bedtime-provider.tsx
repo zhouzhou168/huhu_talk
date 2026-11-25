@@ -9,6 +9,7 @@ import {
   useState,
 } from "react"
 
+import { withBase } from "@/lib/base-path"
 import { sanitizeNickname } from "@/lib/personalize"
 import { storySafetyError } from "@/lib/safety"
 import type { ParentId, Story, VoiceStatus } from "@/lib/types"
@@ -75,7 +76,7 @@ export function BedtimeProvider({ children }: { children: React.ReactNode }) {
 
   const refreshStatus = useCallback(async () => {
     try {
-      const response = await fetch("/api/voices", { cache: "no-store" })
+      const response = await fetch(withBase("/api/voices"), { cache: "no-store" })
       if (!response.ok) throw new Error("status")
       const next = (await response.json()) as VoiceStatus
       setStatus(next)

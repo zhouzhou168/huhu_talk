@@ -7,6 +7,7 @@ import { useBedtime } from "@/components/bedtime-provider"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
+import { withBase } from "@/lib/base-path"
 import { clearClips, countClips } from "@/lib/client/audio-db"
 import { PARENTS } from "@/lib/parents"
 import { RECORDING_SCRIPTS, RECORDING_TIPS } from "@/lib/scripts"
@@ -142,7 +143,7 @@ function ParentCard({
       const form = new FormData()
       form.set("parent", parent)
       form.set("file", file)
-      const response = await fetch("/api/voices/sample", { method: "POST", body: form })
+      const response = await fetch(withBase("/api/voices/sample"), { method: "POST", body: form })
       const payload = (await response.json()) as {
         ok?: boolean
         message?: string
@@ -169,7 +170,7 @@ function ParentCard({
   async function retryClone() {
     onBusy(parent)
     try {
-      const response = await fetch("/api/voices/clone", {
+      const response = await fetch(withBase("/api/voices/clone"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ parent }),
@@ -188,7 +189,7 @@ function ParentCard({
   async function removeSample() {
     onBusy(parent)
     try {
-      await fetch(`/api/voices/sample?parent=${parent}`, { method: "DELETE" })
+      await fetch(withBase(`/api/voices/sample?parent=${parent}`), { method: "DELETE" })
       toast(`已去掉${who}的样本`)
       await onDone()
     } finally {
@@ -216,7 +217,7 @@ function ParentCard({
         <audio
           controls
           preload="none"
-          src={`/api/voices/sample?parent=${parent}&v=${state.uploadedAt ?? ""}`}
+          src={withBase(`/api/voices/sample?parent=${parent}&v=${state.uploadedAt ?? ""}`)}
           className="w-full"
         />
       ) : null}
