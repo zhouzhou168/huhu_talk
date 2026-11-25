@@ -49,7 +49,7 @@ export function VoiceStudio() {
       <section className="space-y-3 rounded-3xl bg-card px-4 py-4">
         <Label htmlFor="nickname">宝宝的称呼</Label>
         <p className="text-sm text-muted-foreground">
-          其他故事里的「宝宝」会换成这个称呼。《小月亮》保持爸爸的原话，不替换。
+          其他故事里的「宝宝」会换成这个称呼。《小月亮》和《小雨滴》保持爸爸的原话，不替换。
         </p>
         <div className="flex gap-2">
           <Input

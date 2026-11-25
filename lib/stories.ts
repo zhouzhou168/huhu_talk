@@ -1,4 +1,5 @@
 import dadMoonRecord from "@/content/dad/xiao-yue-liang.json"
+import dadRainRecord from "@/content/dad/xiao-yu-di.json"
 import type { CategoryId, Story } from "@/lib/types"
 
 /** Caller's exact wording. Do not edit `text`. */
@@ -12,6 +13,19 @@ export const DAD_MOON_STORY: Story = {
   verbatim: true,
 }
 
+/** Caller's exact wording. Do not edit `text`. */
+export const DAD_RAIN_STORY: Story = {
+  id: dadRainRecord.id,
+  title: dadRainRecord.title,
+  description: "爸爸讲的故事",
+  category: "world",
+  text: dadRainRecord.text,
+  fixedParent: "dad",
+  verbatim: true,
+}
+
+export const DAD_AUTHORED_STORIES: Story[] = [DAD_MOON_STORY, DAD_RAIN_STORY]
+
 export const CATEGORIES: { id: "all" | CategoryId; label: string }[] = [
   { id: "all", label: "全部" },
   { id: "sleep", label: "安眠" },
@@ -23,7 +37,7 @@ export const CATEGORIES: { id: "all" | CategoryId; label: string }[] = [
 ]
 
 export const STORIES: Story[] = [
-  DAD_MOON_STORY,
+  ...DAD_AUTHORED_STORIES,
   {
     id: "moon-goodnight",
     title: "月亮轻轻说晚安",

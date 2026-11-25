@@ -46,7 +46,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </Button>
         </div>
       </header>
-      <main className="mx-auto w-full max-w-lg px-4 pt-5 pb-[calc(5.5rem+env(safe-area-inset-bottom))]">
+      <main className="mx-auto w-full max-w-lg px-4 pt-5 pb-[calc(8rem+env(safe-area-inset-bottom))]">
         {children}
       </main>
       <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-border/80 bg-background/92 backdrop-blur-md pb-[env(safe-area-inset-bottom)]">

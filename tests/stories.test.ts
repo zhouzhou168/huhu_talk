@@ -7,7 +7,7 @@ import { hashText } from "../lib/hash"
 import { storyParent, storyScript } from "../lib/playback"
 import { resolveProvider } from "../lib/server/config"
 import { findBlocked, storySafetyError } from "../lib/safety"
-import { DAD_MOON_STORY, STORIES } from "../lib/stories"
+import { DAD_MOON_STORY, DAD_RAIN_STORY, STORIES } from "../lib/stories"
 import { spokenChars, toMinimaxText } from "../lib/text"
 import { isValidVoiceId, newVoiceId } from "../lib/voice-id"
 
@@ -15,24 +15,39 @@ const moonFile = JSON.parse(
   readFileSync(new URL("../content/dad/xiao-yue-liang.json", import.meta.url), "utf8"),
 ) as { id: string; title: string; text: string; voice: string }
 
-test("小月亮 stays first and uses the caller's exact words", () => {
+const rainFile = JSON.parse(
+  readFileSync(new URL("../content/dad/xiao-yu-di.json", import.meta.url), "utf8"),
+) as { id: string; title: string; text: string; voice: string }
+
+function assertExactDadStory(
+  story: (typeof STORIES)[number],
+  file: { id: string; title: string; text: string; voice: string },
+) {
+  assert.equal(story.id, file.id)
+  assert.equal(story.title, file.title)
+  assert.equal(story.text, file.text)
+  assert.equal(story.fixedParent, "dad")
+  assert.equal(story.verbatim, true)
+  assert.equal(file.voice, "dad")
+  assert.equal(storyParent(story, "mom"), "dad")
+  assert.equal(storyScript(story, "团团"), file.text)
+  assert.equal(findBlocked(file.text), null)
+  assert.equal(storySafetyError(file.text), null)
+}
+
+test("dad's own stories stay first and keep the caller's exact words", () => {
   assert.equal(STORIES[0]?.id, "xiao-yue-liang")
-  assert.equal(DAD_MOON_STORY.id, moonFile.id)
-  assert.equal(DAD_MOON_STORY.title, moonFile.title)
-  assert.equal(DAD_MOON_STORY.text, moonFile.text)
-  assert.equal(DAD_MOON_STORY.fixedParent, "dad")
-  assert.equal(DAD_MOON_STORY.verbatim, true)
-  assert.equal(moonFile.voice, "dad")
-  assert.equal(storyParent(DAD_MOON_STORY, "mom"), "dad")
-  assert.equal(storyScript(DAD_MOON_STORY, "团团"), moonFile.text)
-  assert.equal(findBlocked(moonFile.text), null)
-  assert.equal(storySafetyError(moonFile.text), null)
+  assert.equal(STORIES[1]?.id, "xiao-yu-di")
+  assertExactDadStory(DAD_MOON_STORY, moonFile)
+  assertExactDadStory(DAD_RAIN_STORY, rainFile)
   assert.ok(moonFile.text.includes("喵——"))
+  assert.ok(rainFile.text.startsWith("小雨滴从天上跳下来"))
+  assert.ok(rainFile.text.endsWith("雨还在小声唱晚安。"))
   assert.ok(toMinimaxText(moonFile.text) !== moonFile.text)
 })
 
 test("starter library is gentle and long enough to murmur", () => {
-  const starters = STORIES.filter((story) => story.id !== "xiao-yue-liang")
+  const starters = STORIES.filter((story) => !story.verbatim)
   assert.ok(starters.length >= 12)
   const ids = new Set<string>()
   for (const story of STORIES) {
