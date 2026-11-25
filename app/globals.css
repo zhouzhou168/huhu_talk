@@ -1,0 +1,217 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Noto Sans CJK SC",
+    "Source Han Sans SC", "WenQuanYi Micro Hei", "Microsoft YaHei", "Droid Sans Fallback",
+    ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, monospace;
+  --font-heading: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong",
+    "WenQuanYi Micro Hei", "Droid Sans Fallback", ui-serif, serif;
+  --color-dad: var(--dad);
+  --color-mom: var(--mom);
+  --color-sage: var(--sage);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --background: oklch(0.19 0.02 55);
+  --foreground: oklch(0.95 0.02 85);
+  --card: oklch(0.25 0.022 55);
+  --card-foreground: oklch(0.95 0.02 85);
+  --popover: oklch(0.27 0.022 55);
+  --popover-foreground: oklch(0.95 0.02 85);
+  --primary: oklch(0.83 0.07 75);
+  --primary-foreground: oklch(0.24 0.03 55);
+  --secondary: oklch(0.32 0.02 55);
+  --secondary-foreground: oklch(0.95 0.02 85);
+  --muted: oklch(0.3 0.018 55);
+  --muted-foreground: oklch(0.76 0.03 75);
+  --accent: oklch(0.34 0.025 55);
+  --accent-foreground: oklch(0.95 0.02 85);
+  --destructive: oklch(0.72 0.12 35);
+  --border: oklch(0.95 0.02 85 / 14%);
+  --input: oklch(0.95 0.02 85 / 16%);
+  --ring: oklch(0.8 0.06 75);
+  --dad: oklch(0.8 0.045 230);
+  --mom: oklch(0.82 0.06 15);
+  --sage: oklch(0.82 0.05 145);
+  --chart-1: oklch(0.83 0.07 75);
+  --chart-2: oklch(0.8 0.045 230);
+  --chart-3: oklch(0.82 0.06 15);
+  --chart-4: oklch(0.82 0.05 145);
+  --chart-5: oklch(0.7 0.03 75);
+  --radius: 1rem;
+  --sidebar: oklch(0.22 0.02 55);
+  --sidebar-foreground: oklch(0.95 0.02 85);
+  --sidebar-primary: oklch(0.83 0.07 75);
+  --sidebar-primary-foreground: oklch(0.24 0.03 55);
+  --sidebar-accent: oklch(0.3 0.02 55);
+  --sidebar-accent-foreground: oklch(0.95 0.02 85);
+  --sidebar-border: oklch(0.95 0.02 85 / 14%);
+  --sidebar-ring: oklch(0.8 0.06 75);
+}
+
+.dark {
+  --background: oklch(0.19 0.02 55);
+  --foreground: oklch(0.95 0.02 85);
+  --card: oklch(0.25 0.022 55);
+  --card-foreground: oklch(0.95 0.02 85);
+  --popover: oklch(0.27 0.022 55);
+  --popover-foreground: oklch(0.95 0.02 85);
+  --primary: oklch(0.83 0.07 75);
+  --primary-foreground: oklch(0.24 0.03 55);
+  --secondary: oklch(0.32 0.02 55);
+  --secondary-foreground: oklch(0.95 0.02 85);
+  --muted: oklch(0.3 0.018 55);
+  --muted-foreground: oklch(0.76 0.03 75);
+  --accent: oklch(0.34 0.025 55);
+  --accent-foreground: oklch(0.95 0.02 85);
+  --destructive: oklch(0.72 0.12 35);
+  --border: oklch(0.95 0.02 85 / 14%);
+  --input: oklch(0.95 0.02 85 / 16%);
+  --ring: oklch(0.8 0.06 75);
+  --sidebar: oklch(0.22 0.02 55);
+  --sidebar-foreground: oklch(0.95 0.02 85);
+  --sidebar-primary: oklch(0.83 0.07 75);
+  --sidebar-primary-foreground: oklch(0.24 0.03 55);
+  --sidebar-accent: oklch(0.3 0.02 55);
+  --sidebar-accent-foreground: oklch(0.95 0.02 85);
+  --sidebar-border: oklch(0.95 0.02 85 / 14%);
+  --sidebar-ring: oklch(0.8 0.06 75);
+}
+
+html[data-dim="true"] {
+  --background: oklch(0.13 0.012 50);
+  --card: oklch(0.16 0.014 50);
+  --popover: oklch(0.16 0.014 50);
+  --foreground: oklch(0.8 0.02 80);
+  --muted-foreground: oklch(0.64 0.02 70);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+  }
+  body {
+    @apply bg-background text-foreground;
+    background-image: radial-gradient(
+      900px 520px at 50% -10%,
+      oklch(0.34 0.04 60 / 0.55),
+      transparent 60%
+    );
+    min-height: 100dvh;
+  }
+  ::selection {
+    background: oklch(0.83 0.07 75 / 0.35);
+  }
+}
+
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+.story-text {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  line-height: 1.9;
+}
+
+.orb {
+  position: absolute;
+  inset: 0.35rem;
+  z-index: 0;
+  border-radius: 9999px;
+  pointer-events: none;
+}
+
+.orb-dad {
+  background: radial-gradient(
+    circle at 38% 32%,
+    oklch(0.96 0.02 85),
+    oklch(0.8 0.045 230) 46%,
+    oklch(0.32 0.03 55) 78%
+  );
+  box-shadow: 0 0 48px oklch(0.8 0.045 230 / 0.28);
+}
+
+.orb-mom {
+  background: radial-gradient(
+    circle at 38% 32%,
+    oklch(0.97 0.02 30),
+    oklch(0.82 0.06 15) 46%,
+    oklch(0.32 0.03 20) 78%
+  );
+  box-shadow: 0 0 48px oklch(0.82 0.06 15 / 0.28);
+}
+
+.orb-live {
+  animation: breathe 8s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scale(0.94);
+  }
+  50% {
+    transform: scale(1);
+  }
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orb-live {
+    animation: none;
+  }
+}
